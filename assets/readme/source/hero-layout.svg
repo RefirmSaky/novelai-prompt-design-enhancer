@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="630" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">NPE README hero</title>
+  <desc id="desc">The original full-art hero composition with rounded framing, a rounded prompt flow, and solid mode buttons.</desc>
+  <defs>
+    <clipPath id="frame">
+      <rect width="1200" height="420" rx="28"/>
+    </clipPath>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#130d09" stop-opacity="0.94"/>
+      <stop offset="0.38" stop-color="#130d09" stop-opacity="0.74"/>
+      <stop offset="0.64" stop-color="#130d09" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#130d09" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#130d09" stop-opacity="0.38"/>
+      <stop offset="0.45" stop-color="#130d09" stop-opacity="0"/>
+      <stop offset="1" stop-color="#130d09" stop-opacity="0.46"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <image href="./hero-background.jpg" width="1200" height="420" preserveAspectRatio="xMidYMid slice"/>
+    <rect width="1200" height="420" fill="url(#shade)"/>
+    <rect width="1200" height="420" fill="url(#edge)"/>
+    <rect x="42" y="38" width="4" height="344" rx="2" fill="#f59e0b"/>
+
+    <g transform="translate(72 62)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+      <text x="0" y="0" fill="#ffd79a" font-size="17" font-weight="700" letter-spacing="3">NOVELAI DIFFUSION V5 · PROMPT DESIGN SKILL</text>
+      <text x="-3" y="112" fill="#fff8ea" font-size="112" font-weight="800" letter-spacing="-5">NPE</text>
+      <text x="1" y="158" fill="#fff8ea" font-size="29" font-weight="650">NovelAI V5 Prompt Design Enhancer</text>
+      <text x="1" y="199" fill="#ead9c6" font-size="24" font-weight="500">把视觉种子扩写成可直接使用的 Prompt + UC</text>
+
+      <g transform="translate(0 242)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="650">
+        <rect x="-16" y="-28" width="550" height="48" rx="24" fill="#130d09" fill-opacity="0.5"/>
+        <text x="0" y="0" fill="#f59e0b">SEED</text><text x="58" y="0" fill="#b9a18a">→</text>
+        <text x="83" y="0" fill="#fff8ea">STORY</text><text x="153" y="0" fill="#b9a18a">→</text>
+        <text x="178" y="0" fill="#fff8ea">ATMOSPHERE</text><text x="300" y="0" fill="#b9a18a">→</text>
+        <text x="325" y="0" fill="#fff8ea">LIGHT</text><text x="383" y="0" fill="#b9a18a">→</text>
+        <text x="408" y="0" fill="#ffd79a">PROMPT + UC</text>
+      </g>
+
+      <g transform="translate(0 278)" font-size="16" font-weight="800">
+        <rect x="0" y="0" width="86" height="36" rx="18" fill="#fff8ea"/>
+        <text x="43" y="23" text-anchor="middle" fill="#2b1a12">LITE</text>
+        <rect x="98" y="0" width="126" height="36" rx="18" fill="#f59e0b"/>
+        <text x="161" y="23" text-anchor="middle" fill="#2b1808">STANDARD</text>
+        <rect x="236" y="0" width="68" height="36" rx="18" fill="#b91c1c"/>
+        <text x="270" y="23" text-anchor="middle" fill="#fff1e9">X</text>
+      </g>
+    </g>
+  </g>
+</svg>

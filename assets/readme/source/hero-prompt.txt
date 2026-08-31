@@ -1,0 +1,11 @@
+Tool: OpenAI ImageGen
+Mode: strict left-side outpaint using the user's original PNG as the locked source
+Asset type: GitHub README hero background
+
+STRICT OUTPAINT ONLY. Treat the attached original artwork as locked source pixels. Create an ultra-wide 2.5:1 canvas by extending the canvas ONLY to the LEFT. Place the complete original image unchanged, unscaled, uncropped, and unretouched in the rightmost approximately 62% of the final canvas. Do not redraw, reinterpret, sharpen, soften, recolor, relight, resize, crop, move, or modify any pixel of the original artwork, especially the two characters, faces, hands, outfits, hair, props, architecture, lighting, linework, texture, style, and fine detail.
+
+Generate content only in the newly added left-side area. Continue the existing autumn Japanese shrine forest, stone path, maple foliage, sunlight, perspective, depth of field, exact anime painting style, exact color grading, and exact image quality seamlessly from the original left edge. The extension should be calm environmental scenery with no people, suitable as negative space for README title text.
+
+Constraints: preserve the original image's full height and every original edge; no text, letters, logos, borders, watermarks, extra characters, duplicated people, or style change. This is canvas expansion/outpainting, not a remake.
+
+Assembly note: the final 3520x1408 master uses ImageGen only for the new left-side area. The original PNG is composited back over the right side; a 256-pixel crossfade is confined to the original's far-left background edge to hide the outpaint seam. The characters and all foreground artwork remain sourced directly from the original PNG.
