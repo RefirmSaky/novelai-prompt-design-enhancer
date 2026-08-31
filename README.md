@@ -1,123 +1,114 @@
 <p align="center">
-  <img src="./assets/readme/hero.webp" width="100%" alt="NPE turns a visual seed into a story-, atmosphere-, and lighting-led NovelAI V5 Prompt plus UC">
+  <img src="./assets/readme/hero.webp" width="100%" alt="NPE 将你的视觉想法转化为富有故事感、氛围感与光影美感的 NovelAI V5 提示词">
 </p>
 
 <p align="center">
-  <strong>一句想法、已有 Prompt 或参考图 → 一份可直接复制的 NovelAI Diffusion V5 Prompt + UC</strong>
+  <strong>一句话想法、已有 Prompt 或参考图 → 自动生成可直接复制的 NovelAI Diffusion V5 正面词 (Prompt) + 负面词 (UC)</strong>
 </p>
 
 <p align="center">
-  <code>ARTIST-TAG-FREE</code> · <code>3 MODES</code> · <code>22 DESIGN MODULES</code> · <code>PROMPT + UC</code>
+  <code>3 种创作模式</code> · <code>22 个专业设计模块</code> · <code>Prompt + UC 独立输出</code>
 </p>
 
 <p align="center">
-  <a href="#效果先看">效果</a> ·
-  <a href="#它解决什么">价值</a> ·
-  <a href="#它怎样工作">机制</a> ·
-  <a href="#三种模式">模式</a> ·
-  <a href="#推荐搭配模型">模型</a> ·
-  <a href="#快速开始">使用</a>
+  <a href="#效果展示">效果展示</a> ·
+  <a href="#工作机制">工作机制</a> ·
+  <a href="#三种模式">运行模式</a> ·
+  <a href="#推荐搭配模型">模型推荐</a> ·
+  <a href="#设计资料库">设计资料库</a> ·
+  <a href="#快速开始">快速开始</a>
 </p>
 
 ---
 
-## 效果先看
+> **项目说明**：本项目主要专注于**画面内容本身（主体姿态、场景空间、构图镜头、光影色彩与环境氛围）**的系统化设计与优化。画师风格串（Artist Tag 组合）目前需要用户根据个人喜好自行搭配与保留。
 
-NPE 的产品不是一串抽象承诺，而是更完整、更统一、更容易落地的画面设计。
+## 效果展示
+
+依靠扎实的美术构图、色彩搭配与光影塑造，稳定生成具有专业插画质感的画面：
 
 <table>
   <tr>
     <td width="33.33%" align="center">
-      <img src="./assets/readme/examples/atmosphere.jpg" alt="Warm forest illustration demonstrating atmosphere, depth, and motivated backlight" width="100%"><br>
-      <sub><strong>氛围叙事</strong><br>空气、表面与逆光共同建立温度</sub>
+      <img src="./assets/readme/examples/atmosphere.jpg" alt="温暖森林插画，展现空间景深与逆光层次" width="100%"><br>
+      <sub><strong>氛围叙事</strong><br>空气感、物理材质与逆光层次共同构建画面的温度</sub>
     </td>
     <td width="33.33%" align="center">
-      <img src="./assets/readme/examples/color-and-pose.jpg" alt="Colorful character illustration demonstrating silhouette, pose, and accent-color control" width="100%"><br>
-      <sub><strong>色彩与姿态</strong><br>强调色、轮廓与身体叙事彼此呼应</sub>
+      <img src="./assets/readme/examples/color-and-pose.jpg" alt="色彩鲜艳的角色插画，展现剪影与姿态控制" width="100%"><br>
+      <sub><strong>色彩与姿态</strong><br>主色与强调色对比鲜明，肢体语言自然且富有情绪</sub>
     </td>
     <td width="33.33%" align="center">
-      <img src="./assets/readme/examples/graphic-design.jpg" alt="Editorial character poster demonstrating negative space, typography field, and graphic rhythm" width="100%"><br>
-      <sub><strong>平面设计</strong><br>人物轮廓、负形与字排形成统一骨架</sub>
+      <img src="./assets/readme/examples/graphic-design.jpg" alt="杂志海报风格角色插画，展现版面负形与文字节奏" width="100%"><br>
+      <sub><strong>平面设计感</strong><br>人物轮廓、版面留白与排版文字形成统一的封面骨架</sub>
     </td>
   </tr>
 </table>
 
-<p align="center"><sub>示例用于展示提示词设计方向；实际结果会随模型、参数、种子与后续编辑变化。</sub></p>
+<p align="center"><sub>注：示例为提示词实际生成效果演示；最终出图受采样步数、尺寸与随机种子影响，但风格走向与设计结构高度稳定。</sub></p>
 
-## 它解决什么
-
-很多提示词的问题不是“不够长”，而是没有同一个画面方向：动作、背景、色彩和光线各说各话。NPE 先保护你的主体、人数、关系、动作、颜色与禁项，再围绕一个核心意象补齐缺失层。
-
-| 普通堆词 | NPE |
-|:---|:---|
-| 添加更多同义质量词 | 添加具体、可见、有职责的画面信息 |
-| 场景只是背景名词 | 场景留下事件证据，并与人物发生接触 |
-| 光线只负责“好看” | 光有来源、方向和揭示顺序 |
-| 所有信息同样响亮 | 焦点密集，支持层克制，安静区负责呼吸 |
-| 参考图等于画师标签 | 只迁移可见的构图、色盘、材质、光线与节奏 |
-
-> **故事节拍 × 可感知的氛围 × 有动机的光影**
-
-## 它怎样工作
+## 工作机制
 
 <p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="NPE pipeline: input a visual seed, expand a design field, curate one coherent blueprint, and deliver a V5 Prompt plus UC">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="NPE 运行流程图">
 </p>
 
 ```text
-视觉种子 → 故事 / 氛围 / 空间 / 色光扩写 → 审美筛选 → 单一成图蓝图 → Prompt + UC
+原始输入 (文字想法 / 旧词 / 参考图) → 扩写场景、光影与色彩 → 审美筛选与去噪 → 统一画面蓝图 → 输出 Prompt + UC
 ```
 
-- **忠实**：不擅自改写明确角色、人数、关系、动作、颜色、文字与禁项。
-- **具体**：不用 `ultra detailed` 一类元标签冒充设计。
-- **统一**：只保留能共享主焦点、空间逻辑和色光关系的候选。
-- **可用**：Prompt 与 UC 分开输出；模块化换行；正负质量标签按画面选择。
+在生成与编译过程中，NPE 始终遵循以下原则：
+- **忠实原意**：严格保留用户指定的主体、人数、服装特征及明确要求排除的内容。
+- **具象表达**：不使用空洞的抽象形容词，全部转化为看得见、有职责的具体画面细节。
+- **画面统一**：机位视角、空间透视、色彩基调与光影逻辑朝同一个方向发力，消除元素冲突。
+- **即拿即用**：正面词（Prompt）与负面词（UC）分行排版，直接复制即可使用。
 
 ## 三种模式
 
-| 模式 | 调用 | 最适合 | 读取策略 |
+根据创作场景与复杂度，NPE 提供了三档执行模式：
+
+| 模式 | 指令调用 | 适用场景 | 内部工作机制 |
 |:---|:---|:---|:---|
-| **Lite** | `$npe-lite` | 快速补全、日常迭代 | 聚焦一个方向，必要时读取 1–3 个模块 |
-| **Standard** | `$npe` | 默认推荐，质量与速度平衡 | 内部发散后选出最强方向，按需读取 2–6 个模块 |
-| **X / EX** | `$npe-x` | 复杂场景、海报、重要成图 | 按固定顺序完整吸收 22 个设计模块 |
+| **Lite（轻量模式）** | `$npe-lite` | 快速补全、日常测图、快速出方案 | 聚焦核心方向，按需读取 1–3 个必要专业模块，速度快且节省 Token |
+| **Standard（标准模式）** | `$npe` | **日常创作首选推荐**，绝大多数需求适用 | 内部多方向发散并择优深化，按需调取 2–6 个设计模块，平衡质量与响应 |
+| **X / EX（极致模式）** | `$npe-x` | 杂志封面、海报级插画、复杂宏大场景 | 完整吸收全部 22 个专业设计模块，将构图、光影与材质细节打磨至极致 |
 
-<details>
-<summary><strong>不知道选哪个？</strong></summary>
-
-直接用 **Standard**。只想快速补完整时用 **Lite**；只有在确实需要最大创作密度且接受更高上下文成本时使用 **X**。
-
-</details>
+> **选型建议**：日常使用直接选用 **Standard (`$npe`)** 即可兼顾极佳的质感与效率；需要快速迭代时选择 **Lite**；仅在追求极限画面密度与复杂海报创作时选用 **X**。
 
 ## 推荐搭配模型
 
-NPE 是纯文本技能，不绑定任何模型或客户端；但资料库的按需检索、Prompt 与 UC 的分离输出、以及画面语义的理解深度，都会随模型能力被放大或衰减。
+NPE 是基于系统化设计资料库的提示词生成技能。由于流程涉及多篇专业模块的理解吸收，且高度依赖对**参考图视觉语言的深度解析**，因此**大语言模型的多模态与推理能力将直接决定最终提示词的设计水准**。
 
-**默认推荐：Gemini 3.7 Flash** —— 速度、长上下文与指令遵循的平衡点，最契合 NPE 的工作方式：
+> **强烈建议：优先选用多模态理解与长上下文能力强大的大模型。**
 
-| 能力 | 对 NPE 的意义 |
-|:---|:---|
-| 长上下文 | X 模式需按固定顺序完整吸收 22 个设计模块，全程不丢约束 |
-| 指令遵循 | Prompt 与 UC 分离、模块化换行、禁项保护等格式规则执行稳定 |
-| 速度与成本 | Lite / Standard 日常迭代可以放开跑，不必在质量上妥协 |
+- **多模态视觉理解尤为关键**：当你提供参考图进行风格迁移或扩写时，强大的多模态模型能够敏锐提取出图像中的**机位构图、空间纵深、受光逻辑、主辅色板比例及材质质感**，将其转化为精准的描述语言。
+- **长上下文与复杂指令遵循**：在标准模式与 X 模式下，模型需动态检索并吸收多篇设计资料，同时严格遵守“Prompt 与 UC 独立分离”、“模块化空行排版”等格式约束，上下文长且遵循度高的模型输出更加稳定可靠。
 
-<details>
-<summary><strong>没有 Gemini 3.7 Flash？</strong></summary>
+**推荐首选：Gemini 3.7 Flash** —— 兼具高吞吐响应速度、超长上下文窗口与出色的多模态视觉反推能力。其他具备优秀多模态和推理能力的前沿模型（如 Claude 3.5 Sonnet、GPT-4o 等）亦可出色运行。
 
-任何足够强的对话或编码代理都能运行 NPE。模型上下文较短或指令遵循偏弱时，优先使用 **Lite**；能力更强的模型可以放心交给 **X**。
+## 设计资料库
 
-</details>
+NPE 内置了 6 大维度、共 22 个专业设计模块，在生成时根据画面需要自动调阅：
+
+| 设计维度 | 模块清单 | 核心职责 |
+|:---|:---|:---|
+| **审美与需求** | `aesthetic-direction` · `user-semantic-understanding`<br>`creative-studio` · `tag-ontology` | 解析用户核心诉求与禁项，把控整体美术基调，筛选协调的画面方案。 |
+| **主体与姿态** | `character-design` · `subject-object-design`<br>`fashion-design` · `pose-gesture-design` | 设定角色特征、服饰材质与剪裁，设计生动自然的肢体动态与重心。 |
+| **空间与镜头** | `scene-design` · `spatial-reasoning`<br>`composition-design` · `form-rhythm-design` | 规划前后景纵深层次、机位透视与视觉引导线，确保画面呼吸感。 |
+| **平面与排版** | `graphic-design` · `english-typesetting`<br>`sequential-comic-design` | 针对海报、封面与分镜，规划图文穿插、版面留白与英文排版。 |
+| **色彩与光影** | `color-design` · `lighting-design`<br>`effects-design` · `render-medium-design` | 规划主辅色调分配，设定光源方向与冷暖明暗，引入合理的物理动效。 |
+| **编译与质量** | `prompt-craft` · `positive-quality-tags`<br>`negative-quality-tags` | 规范 V5 标签堆栈格式，动态匹配正向画质词与专属排雷 UC。 |
 
 ## 快速开始
 
-### 项目级使用
+### 方式一：在当前项目直接运行
 
-下载或克隆本仓库，然后在 Codex 中打开仓库根目录。三个技能已经位于 `.agents/skills/`。
+本仓库已内置技能定义文件。下载或克隆仓库后，在支持 Agent Skills 的开发工具（如 Codex、Cursor、Windsurf 等）中打开根目录，即可通过命令行或聊天框直接调用。
 
-### 安装到个人技能目录
+### 方式二：安装到个人全局技能库
 
-把三个技能目录复制到 Codex skills 目录（通常为 `~/.codex/skills/`）。
+将技能文件夹复制到系统的技能目录（如 `~/.codex/skills/`）：
 
-**PowerShell**
+**Windows (PowerShell)**
 
 ```powershell
 Copy-Item -Recurse .\.agents\skills\npe* "$env:USERPROFILE\.codex\skills\"
@@ -129,98 +120,40 @@ Copy-Item -Recurse .\.agents\skills\npe* "$env:USERPROFILE\.codex\skills\"
 cp -R .agents/skills/npe* ~/.codex/skills/
 ```
 
-### 第一次调用
+### 基础调用示例
+
+在对话中输入自然语言描述：
 
 ```text
 $npe 一位少女坐在雨后的末班电车里，窗外是倒流的霓虹城市
 ```
 
-你会得到两段独立、可复制的结果：
+模型将交付两段结构规整、可直接复制的标准内容：
 
 ````markdown
 ### Prompt
 
 ```text
-<主体与身份>,
+<成品形态、主体与身份锚点>,
 
-<动作、姿势与动态响应>,
+<神态、视线与服装细节>,
 
-<空间、场景与叙事证据>,
+<动作姿势与环境物理响应>,
 
-<色彩、光影与氛围>,
+<空间背景、场景痕迹与纵深关系>,
 
-<适配当前画面的正面质量标签>,
+<构图布局、色彩搭配与光源氛围>,
+
+<为当前画面定制的正面质量标签>,
 ```
 
 ### UC
 
 ```text
-<通用质量底线>,
+<基础通用防崩标签>,
 
-<只针对当前画面风险的负面标签>,
+<针对当前画面潜在风险的特异性排除标签>,
 ```
 ````
 
-### 更多输入方式
-
-```text
-$npe-lite 保留角色和服装，把这个 Prompt 补成有纵深的黄昏海边场景：<你的 Prompt>
-```
-
-```text
-$npe-x 为一张竖版幻想杂志封面设计完整画面：独角精灵、深蓝与金色、克制而华丽
-```
-
-```text
-$npe 保留参考图的构图节奏、色盘和光线，把主体改成我指定的角色；不要增加其他人物
-```
-
-## 设计资料库
-
-标准模式只读取当前任务最有价值的模块；X 模式完整顺序读取全部资料。
-
-| 设计层 | 内容 |
-|:---|:---|
-| 语义与审美 | 用户语义理解、审美 DNA、扩写与编排、标签本体 |
-| 主体与造型 | 人物、主体与物件、服装、姿势与手势 |
-| 空间与构图 | 场景、空间推理、构图、形状与节奏 |
-| 平面与叙事 | 平面设计、英文排版、顺序视觉与漫画 |
-| 色光与表现 | 色彩、光影、特殊效果、表现媒介 |
-| 编译与质量 | V5 标签写法、正面质量 Tag、负面质量 Tag |
-
-<details>
-<summary><strong>查看项目结构</strong></summary>
-
-```text
-novelai-prompt-design-enhancer/
-├── .agents/skills/
-│   ├── npe/                  # 标准模式与共享核心
-│   │   ├── agents/
-│   │   ├── references/       # 设计与编译资料库
-│   │   └── SKILL.md
-│   ├── npe-lite/             # 快速模式入口
-│   └── npe-x/                # 极致模式入口
-├── assets/readme/
-│   ├── examples/             # README 真实输出示例
-│   ├── source/               # 可编辑头图源文件与提示词
-│   ├── hero.webp
-│   └── workflow.svg
-├── .gitignore
-└── README.md
-```
-
-</details>
-
-## 使用边界
-
-- 本项目只生成和整理提示词，不调用 NovelAI API，也不代替 NovelAI 客户端。
-- 参考图只用于提取可见视觉语言；请确保你有权使用上传图片与生成结果。
-- 本项目为非官方社区项目，与 NovelAI 官方无隶属或背书关系。
-- 仓库暂未附加开源许可证；公开分发前请由维护者选择合适的 `LICENSE`。
-
----
-
-<p align="center">
-  <strong>少一点随机堆词，多一点真正能被看见的设计。</strong><br>
-  <sub>Designed for coherent NovelAI Diffusion V5 prompting.</sub>
-</p>
+直接将 **Prompt** 粘贴至 NovelAI V5 的正面提示词框，将 **UC** 粘贴至负面提示词框（Undesired Content）即可生成。

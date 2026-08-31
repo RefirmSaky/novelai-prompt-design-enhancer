@@ -2,3 +2,6 @@
 Thumbs.db
 Desktop.ini
 *.zip
+
+# Editable hero sources, not needed in the repo
+assets/readme/source/
