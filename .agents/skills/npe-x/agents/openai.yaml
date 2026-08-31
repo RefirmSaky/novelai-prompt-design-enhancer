@@ -1,6 +1,6 @@
 interface:
   display_name: "npeX 极致扩写"
   short_description: "顺序吸收全库极致扩写，并配套正面质量 Tag 与独立 UC"
-  default_prompt: "Use $npe-x to read the complete design library in order and create maximal coherent story-, atmosphere-, and lighting-led detail; return Prompt and UC in separate Markdown text code blocks, with one blank line between every tag module: [describe the image]."
+  default_prompt: "Use $npe-x to read the complete design library in order and create maximal coherent story-, atmosphere-, and lighting-led detail. Return Prompt and UC in separate Markdown text code blocks. Put each tag module on one line, end every non-Text tag line with a literal English comma, and leave exactly one blank line between modules; a newline never substitutes for the comma: [describe the image]."
 policy:
   allow_implicit_invocation: false

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">NPEの4ステップ</title>
+  <desc id="desc">小さなアイデアや参考画像から始め、絵を膨らませ、まとめ、PromptとUCを出力します。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24150f"/><stop offset="1" stop-color="#3c2117"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb21a"/><stop offset="1" stop-color="#e87910"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f6b85f"/></marker>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="1120" cy="68" r="92" fill="#b91c1c" opacity=".16"/><circle cx="1060" cy="18" r="56" fill="#f59e0b" opacity=".14"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Yu Gothic','Hiragino Sans',sans-serif">
+    <text x="58" y="62" fill="#ffc96f" font-size="18" font-weight="750" letter-spacing="3">NPE の流れ</text>
+    <text x="58" y="108" fill="#fff8ea" font-size="34" font-weight="750">小さなアイデアから、そのまま使える Prompt へ</text>
+    <g transform="translate(58 154)"><rect width="232" height="208" rx="24" fill="#352219" stroke="#694637" stroke-width="2"/><circle cx="42" cy="42" r="22" fill="#f59e0b"/><text x="42" y="49" text-anchor="middle" fill="#2b1808" font-size="18" font-weight="850">1</text><text x="24" y="92" fill="#fff8ea" font-size="25" font-weight="750">イメージを伝える</text><text x="24" y="132" fill="#d8c2ad" font-size="18">一言 · 古いプロンプト</text><text x="24" y="162" fill="#d8c2ad" font-size="18">または参考画像</text><rect x="24" y="184" width="98" height="6" rx="3" fill="#f59e0b"/></g>
+    <path d="M303 258H326" stroke="#f6b85f" stroke-width="3" marker-end="url(#arrow)"/>
+    <g transform="translate(338 154)"><rect width="244" height="208" rx="24" fill="#352219" stroke="#694637" stroke-width="2"/><circle cx="42" cy="42" r="22" fill="#f59e0b"/><text x="42" y="49" text-anchor="middle" fill="#2b1808" font-size="18" font-weight="850">2</text><text x="24" y="92" fill="#fff8ea" font-size="25" font-weight="750">絵をふくらませる</text><text x="24" y="132" fill="#d8c2ad" font-size="18">物語 · 空気 · 場所</text><text x="24" y="162" fill="#d8c2ad" font-size="18">動き · 色 · 光</text><circle cx="32" cy="187" r="7" fill="#b91c1c"/><circle cx="58" cy="187" r="7" fill="#f59e0b"/><circle cx="84" cy="187" r="7" fill="#fff8ea"/></g>
+    <path d="M595 258H618" stroke="#f6b85f" stroke-width="3" marker-end="url(#arrow)"/>
+    <g transform="translate(630 154)"><rect width="232" height="208" rx="24" fill="#352219" stroke="#694637" stroke-width="2"/><circle cx="42" cy="42" r="22" fill="#f59e0b"/><text x="42" y="49" text-anchor="middle" fill="#2b1808" font-size="18" font-weight="850">3</text><text x="24" y="92" fill="#fff8ea" font-size="25" font-weight="750">一枚の絵にまとめる</text><text x="24" y="132" fill="#d8c2ad" font-size="18">希望を残しながら</text><text x="24" y="162" fill="#d8c2ad" font-size="18">迷いや重なりを減らす</text><path d="M27 184l12 12 30-34" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M875 258H898" stroke="#f6b85f" stroke-width="3" marker-end="url(#arrow)"/>
+    <g transform="translate(910 154)"><rect width="232" height="208" rx="24" fill="#fff6e8"/><circle cx="42" cy="42" r="22" fill="#b91c1c"/><text x="42" y="49" text-anchor="middle" fill="#fff8ea" font-size="18" font-weight="850">4</text><text x="24" y="92" fill="#321b12" font-size="25" font-weight="800">コピーして使う</text><text x="24" y="132" fill="#765447" font-size="18">完成した Prompt</text><text x="24" y="162" fill="#765447" font-size="18">そのまま貼り付け</text><rect x="24" y="181" width="132" height="7" rx="3.5" fill="url(#warm)"/><rect x="24" y="196" width="176" height="7" rx="3.5" fill="#b91c1c"/></g>
+  </g>
+</svg>

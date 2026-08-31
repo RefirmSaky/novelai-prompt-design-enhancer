@@ -1,6 +1,6 @@
 ---
 name: npe
-description: "Expand a visual idea, existing prompt, or reference image into a rich, coherent, artist-tag-free NovelAI Diffusion V5 prompt. Prioritizes story-bearing moments, palpable atmosphere, and motivated lighting; always embeds adaptive positive quality tags in Prompt and outputs a separate non-empty UC."
+description: "Expand a visual idea, existing prompt, or reference image into a rich, coherent NovelAI Diffusion V5 prompt. Defaults to artist-tag-free output; only an explicit artist-selection request enables a researched 1–4 artist role blend. Prioritizes story-bearing moments, palpable atmosphere, and motivated lighting; always embeds adaptive positive quality tags in Prompt and outputs a separate non-empty UC."
 ---
 
 # NPE：审美引导的视觉扩写
@@ -40,8 +40,9 @@ NPE 的本质是**扩写**：把用户的一句话、已有 Prompt 或参考图�
 ## 不可破坏的边界
 
 - 用户未要求多人时默认单一主体；不能为了丰富擅加路人、配角或背景人影。自然语言已经明确多人时视为已授权，不要求用户必须写人数 tag。
-- 用户给出确定角色标签时，不猜、不替换，也不重复补写其默认发色、瞳色、发型和固有特征；只有用户要求改造或模型需要消歧时补写。
-- 不使用画师姓名、画师 tag、署名式风格词或画师权重串。参考图只迁移可见的构图、形状、色盘、光线、材质、媒介与节奏。
+- 用户给出确定角色标签时，不猜、不替换，也不重复补写其默认发色、瞳色、发型和固有特征；只有用户明确要求改造或模型需要消歧时才处理其点名的部分。
+- **指定角色且未指定服装时，开启角色外观锁**：保留角色标签和用户亲自写出的外观词，但不得推断或新增体型、脸部、发型、发色、瞳色、固有特征、服装、配饰、颜色、材质、剪裁、层搭、衣物状态，以及 `character design`、`costume design` 等角色设计元词。若用户没有提供外观或服装内容，Prompt 直接省略对应模块；表情、视线、动作、姿势、镜头、场景、色光和效果仍可扩写。只有用户明确指定服装、换装或角色改造时，才开放其点名的角色设计层；一个局部改动不授权补全其他层。
+- 默认不使用也不读取画师姓名、画师 tag、署名式风格词或画师权重串。只有用户明确要求选择、设计、混合或保留画师 Tag 时，才读取 [画师运行时选择器](references/artist-selection.md)，按职责选择 1–4 个；需要证据、消歧、细致比较或进入 npeX 时再读取 [画师 Tag 档案](references/artist-tags.md)。参考图请求本身不算授权，仍只迁移可见的构图、形状、色盘、光线、材质、媒介与节奏。
 - 不用 `ultra detailed`、`highly detailed` 等元标签冒充丰富。丰富必须表现为具体元素、状态、关系与视觉职责。
 - 不展示冗长的隐藏推理过程。对用户只交付设计结论与成品；被要求审计或解释时再说明关键取舍。
 
@@ -95,6 +96,8 @@ NPE 的本质是**扩写**：把用户的一句话、已有 Prompt 或参考图�
 
 [正面质量 Tag](references/positive-quality-tags.md) 与 [负面质量 Tag](references/negative-quality-tags.md) 是唯一例外：三种模式每次都必须在成图蓝图和 Prompt 主体完成后，按此顺序完整读取。两篇不占 lite 的 1–3 篇或标准模式的 2–6 篇设计模块预算。
 
+[画师运行时选择器](references/artist-selection.md) 是条件模块：只有用户显式启用画师设计时才读取，不占 lite/标准模式的设计模块预算。标准与轻量模式在 V5 标签写法之后、正面质量之前读取选择器；若用户要求来源/深度比较、给出的名字需要消歧、候选在兼容性上难分，才继续读取 [画师 Tag 档案](references/artist-tags.md)。npeX 在固定第 20 篇之后依次完整读取选择器与档案，再继续第 21、22 篇。未触发时三种模式都跳过，不能因 npeX “全读”而泄漏画师倾向。
+
 读取规则、固定次序和模式预算见 [创作吸收顺序](references/reading-synthesis.md)。读取期间维护：
 
 ```text
@@ -147,6 +150,8 @@ NPE 的本质是**扩写**：把用户的一句话、已有 Prompt 或参考图�
 
 表现媒介/纹理/渲染,
 
+画师 Tag（仅用户显式启用时，1–4 个）,
+
 复杂度/质量,
 
 Text:
@@ -170,7 +175,7 @@ Text:
 
 每次交付都完成两次独立选择：
 
-1. 从 [正面质量 Tag](references/positive-quality-tags.md) 组合 4–6 个适配当前主体、复杂度、媒介和焦点的 tag，作为 Prompt 最后一个非空类别行；若有 `Text:`，质量行位于它之前。
+1. 从 [正面质量 Tag](references/positive-quality-tags.md) 组合 4–6 个适配当前主体、复杂度、媒介和焦点的 tag，作为 Prompt 最后一个非空类别行；若画师设计已启用，质量行紧随独立画师行；若有 `Text:`，质量行位于它之前。
 2. 从 [负面质量 Tag](references/negative-quality-tags.md) 组合 4–10 个 tag，单独写入非空 `UC:`；通用质量底线必有，专项排除只针对当前风险。
 
 正面质量与 UC 均不得省略。不能输出“使用当前预设”“无需补充”或空占位；不能把 UC 混进 Prompt，也不能把正面质量另列为 `Quality:`。已知自动 Quality Tags/UC 预设只用于去重和避冲突，不取消本技能的显式输出。
@@ -193,8 +198,8 @@ Text:
 
 - **一句话需求**：主动扩写成完整作品；题意存在真正不同的美学方向时，内部发散后只交付最强方向，用户明确要备选时再给多个。
 - **已有 Prompt**：先保护有效锚点，再围绕最弱的视觉层扩写；不为显示增强而重写无关内容。
-- **参考图**：扩写参考图的视觉语法到新主体，不复制画师身份，也不声称单张图无法证明的因果。
-- **指定角色**：把扩写预算用于情境、动作、镜头、环境、色光和外部造型，不重复角色默认外貌。
+- **参考图**：扩写参考图的视觉语法到新主体；只有用户另行明确要求画师设计时才调用画师库，不从单张图擅自认定作者，也不声称单张图无法证明的因果。
+- **指定角色**：把扩写预算用于情境、表情、动作、镜头、环境、色光和效果，不重复角色默认外貌。若未指定服装，启用角色外观锁，不新增任何角色设计或服装设计词；用户亲自写出的局部外观变化只原样保留，不扩展到其他外观层。
 - **多人**：Base Prompt 放人数、关系、场景、构图和全局色光；独立 Character Prompt 放各自身份、服装、动作和持物，避免属性串线。
 - **海报/封面**：先扩写视觉层级、文字场、图形骨架和色块，再决定字排；文字不能切断脸、手和核心轮廓。
 
@@ -207,11 +212,32 @@ Text:
 - **空间设计**：[场景](references/scene-design.md)、[空间推理](references/spatial-reasoning.md)、[构图](references/composition-design.md)、[形状与节奏](references/form-rhythm-design.md)
 - **平面与叙事**：[平面设计](references/graphic-design.md)、[英文排版](references/english-typesetting.md)、[顺序视觉与漫画](references/sequential-comic-design.md)
 - **色光与表现**：[色彩](references/color-design.md)、[光影](references/lighting-design.md)、[特殊效果](references/effects-design.md)、[表现媒介](references/render-medium-design.md)
+- **条件画师设计**：[画师运行时选择器](references/artist-selection.md) → 必要时 [画师 Tag 档案](references/artist-tags.md)。仅显式请求时启用；先用运行时索引按视觉职责收敛，再按需要查完整档案，选择 1–4 个，默认禁用。
 - **编译与完成度**：[V5 标签写法](references/prompt-craft.md)、[正面质量 Tag](references/positive-quality-tags.md)、[负面质量 Tag](references/negative-quality-tags.md)。最后两篇每次必读。
 
 ## 输出
 
 最终成品必须使用可直接复制的 Markdown，不得把 `Prompt`、`UC` 和说明包进同一个总代码块：
+
+**格式硬约束：换行不能代替逗号。** 先把 tag 按类别整理成模块行，再对每个非空模块行执行一次“尾逗号补全”；最后逐行扫描，除 `Text:` 外，只要该行含有 tag，最后一个可见字符就必须是英文逗号 `,`。模块之间再插入一个空行。也就是说，两个相邻 Tag 模块之间的字面连接符必须是 `,\n\n`，而不是 `\n` 或 `\n\n`；不得由 Markdown 排版、自动换行或润色步骤删除这些尾逗号。
+
+正确的实际形态如下：
+
+```text
+1girl, solo, artist, painter, character design,
+
+confident, slight smirk, looking at viewer, chin up, bright amber eyes,
+
+oversized beret, white button-up shirt, rolled-up sleeves, dark utility apron,
+```
+
+以下形态错误，因为换行之间没有逗号：
+
+```text
+1girl, solo, artist, painter, character design
+confident, slight smirk, looking at viewer
+oversized beret, white button-up shirt
+```
 
 ### 设计
 
@@ -242,6 +268,8 @@ Text:
 
 <表现媒介、纹理、渲染>,
 
+<1–4 个画师 tag；仅用户显式启用画师设计时出现>,
+
 <4–6 个正面质量 tag；必有>,
 
 Text: <准确文字；仅在需要时出现>
@@ -259,4 +287,4 @@ Text: <准确文字；仅在需要时出现>
 <色光/特效/媒介/文字风险；有时才出现>,
 ```
 
-尖括号中的类别名只解释格式，实际交付时不得输出类别名、占位符或中文注释；只输出对应英文 tag。`Prompt` 与 `UC` 必须各自位于独立的 `text` 围栏代码块中。每个非空 Tag 模块是一行，行末必须有英文逗号，模块之间恰好空一行；即使某模块只有一个 tag，也不能与上下模块合并。提交前逐行检查：除 `Text:` 外，代码块中的每个非空内容行都必须以 `,` 结尾。用户只要提示词时，省略“设计”，仍保留 `### Prompt`、`### UC` 及两个代码块。多人任务把 `Base Prompt` 与各 `Character` 分别放入独立 Markdown 小标题和代码块，块内继续按模块分段并保留尾逗号。用户要求审计、比较或诊断时再展开取舍。多个方向各自给一组完整格式，不把互斥方向混入同一条。
+尖括号中的类别名只解释格式，实际交付时不得输出类别名、占位符或中文注释；只输出对应英文 tag。画师行也是可选占位：未显式启用时整行省略，不能把示例文字输出。`Prompt` 与 `UC` 必须各自位于独立的 `text` 围栏代码块中。每个非空 Tag 模块是一行，行末必须有英文逗号，模块之间恰好空一行；即使某模块只有一个 tag，也不能与上下模块合并。提交前必须先完成内容，再单独执行一次不可省略的格式序列化：为每个非 `Text:` 内容行补 `,` → 在模块行之间插入一个空行 → 逐行验证正则 `^(?!Text:).+,$`。发现任意一行不满足就先修正再交付，不得解释为“逗号由换行隐含”。用户只要提示词时，省略“设计”，仍保留 `### Prompt`、`### UC` 及两个代码块。多人任务把 `Base Prompt` 与各 `Character` 分别放入独立 Markdown 小标题和代码块，块内继续按模块分段并保留尾逗号。用户要求审计、比较或诊断时再展开取舍。多个方向各自给一组完整格式，不把互斥方向混入同一条。

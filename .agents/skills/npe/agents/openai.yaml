@@ -1,6 +1,6 @@
 interface:
   display_name: "npe 审美扩写"
   short_description: "以故事、氛围和光影扩写 V5 Prompt，并配套质量 Tag 与 UC"
-  default_prompt: "Use $npe to expand this visual idea through a story beat, palpable atmosphere, and motivated lighting; return Prompt and UC in separate Markdown text code blocks, with one blank line between every tag module: [describe the image]."
+  default_prompt: "Use $npe to expand this visual idea through a story beat, palpable atmosphere, and motivated lighting. Return Prompt and UC in separate Markdown text code blocks. Put each tag module on one line, end every non-Text tag line with a literal English comma, and leave exactly one blank line between modules; a newline never substitutes for the comma: [describe the image]."
 policy:
   allow_implicit_invocation: true

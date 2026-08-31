@@ -1,6 +1,6 @@
 ---
 name: npe-x
-description: "Apply explicit extreme NPE expansion for NovelAI Diffusion V5. Use only for npe X, npe EX, or npe-x: read the full design library in order, curate maximal theme-consistent invention, embed adaptive positive quality tags, and output a separate non-empty UC."
+description: "Apply explicit extreme NPE expansion for NovelAI Diffusion V5. Use only for npe X, npe EX, or npe-x: read the full design library in order, curate maximal theme-consistent invention, and, only when artist design is explicitly requested, fully evaluate the 1–4 artist library before quality and UC."
 ---
 
 # npeX：极致增强
@@ -11,7 +11,7 @@ description: "Apply explicit extreme NPE expansion for NovelAI Diffusion V5. Use
 
 1. 完整读取 [NPE 共享核心](../npe/SKILL.md)，将模式锁定为 **X**。
 2. 完整读取 [创作吸收顺序](../npe/references/reading-synthesis.md)。
-3. 严格按其中 1–22 的固定次序，逐篇、串行、从头到尾读取全部内容模块；不跳过、不换序、不并发、不用摘要替代正文。
+3. 严格按其中 1–22 的固定次序，逐篇、串行、从头到尾读取全部内容模块；不跳过、不换序、不并发、不用摘要替代正文。只有用户显式启用画师设计时，才在第 20 篇之后依次完整读取 [画师运行时选择器](../npe/references/artist-selection.md) 与 [画师档案](../npe/references/artist-tags.md)；否则两篇都跳过。
 4. 全部完成前不写最终 Prompt，也不把各篇产生的词段依次拼接。
 
 ## 每篇的低开销创作呼吸
@@ -39,4 +39,4 @@ description: "Apply explicit extreme NPE expansion for NovelAI Diffusion V5. Use
 
 落笔前确认：22 篇均已读取；扩写场已经过最终审美筛选；视觉主张仍能用一句话说清；故事变化有证据、氛围有物理载体、主光有动机并控制揭示顺序；第一眼落点唯一；光源与色盘有明确职责；主动新增的元素跨层呼应；Prompt 含非空正面质量行，UC 分开且非空；原始候选残片没有进入 Prompt。
 
-最终按 [NPE 共享输出](../npe/SKILL.md#输出) 交付：`Prompt` 与 `UC` 各用独立 Markdown `text` 代码块，每个 Tag 模块之间空一行，每个模块行以英文逗号结尾。可以简要指出 X 模式主动创造的 2–4 个关键决定，但不展示逐篇思维链。
+最终按 [NPE 共享输出](../npe/SKILL.md#输出) 交付：`Prompt` 与 `UC` 各用独立 Markdown `text` 代码块，每个 Tag 模块之间空一行，每个模块行以英文逗号结尾。交付前最后执行逐行检查：除 `Text:` 外，每个非空内容行的最后一个字符必须是 `,`，不能用换行代替逗号。可以简要指出 X 模式主动创造的 2–4 个关键决定，但不展示逐篇思维链。

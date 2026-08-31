@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">NPE 的四步创作流程</title>
+  <desc id="desc">从一句想法或参考图开始，补全画面，整理方向，最后得到 Prompt。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24150f"/><stop offset="1" stop-color="#3c2117"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb21a"/><stop offset="1" stop-color="#e87910"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f6b85f"/></marker>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="1120" cy="68" r="92" fill="#b91c1c" opacity=".16"/>
+  <circle cx="1060" cy="18" r="56" fill="#f59e0b" opacity=".14"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="58" y="62" fill="#ffc96f" font-size="18" font-weight="750" letter-spacing="3">NPE 的创作流程</text>
+    <text x="58" y="108" fill="#fff8ea" font-size="34" font-weight="750">从一个小想法，到可以直接使用的 Prompt</text>
+    <g transform="translate(58 154)">
+      <rect width="232" height="208" rx="24" fill="#352219" stroke="#694637" stroke-width="2"/>
+      <circle cx="42" cy="42" r="22" fill="#f59e0b"/><text x="42" y="49" text-anchor="middle" fill="#2b1808" font-size="18" font-weight="850">1</text>
+      <text x="24" y="92" fill="#fff8ea" font-size="25" font-weight="750">说出你的想法</text>
+      <text x="24" y="132" fill="#d8c2ad" font-size="18">一句话 · 旧提示词</text><text x="24" y="162" fill="#d8c2ad" font-size="18">或一张参考图</text>
+      <rect x="24" y="184" width="98" height="6" rx="3" fill="#f59e0b"/>
+    </g>
+    <path d="M303 258H326" stroke="#f6b85f" stroke-width="3" marker-end="url(#arrow)"/>
+    <g transform="translate(338 154)">
+      <rect width="244" height="208" rx="24" fill="#352219" stroke="#694637" stroke-width="2"/>
+      <circle cx="42" cy="42" r="22" fill="#f59e0b"/><text x="42" y="49" text-anchor="middle" fill="#2b1808" font-size="18" font-weight="850">2</text>
+      <text x="24" y="92" fill="#fff8ea" font-size="25" font-weight="750">把画面补完整</text>
+      <text x="24" y="132" fill="#d8c2ad" font-size="18">故事 · 氛围 · 场景</text><text x="24" y="162" fill="#d8c2ad" font-size="18">动作 · 色彩 · 光</text>
+      <circle cx="32" cy="187" r="7" fill="#b91c1c"/><circle cx="58" cy="187" r="7" fill="#f59e0b"/><circle cx="84" cy="187" r="7" fill="#fff8ea"/>
+    </g>
+    <path d="M595 258H618" stroke="#f6b85f" stroke-width="3" marker-end="url(#arrow)"/>
+    <g transform="translate(630 154)">
+      <rect width="232" height="208" rx="24" fill="#352219" stroke="#694637" stroke-width="2"/>
+      <circle cx="42" cy="42" r="22" fill="#f59e0b"/><text x="42" y="49" text-anchor="middle" fill="#2b1808" font-size="18" font-weight="850">3</text>
+      <text x="24" y="92" fill="#fff8ea" font-size="25" font-weight="750">整理成一张图</text>
+      <text x="24" y="132" fill="#d8c2ad" font-size="18">保留你的要求</text><text x="24" y="162" fill="#d8c2ad" font-size="18">去掉冲突和杂乱</text>
+      <path d="M27 184l12 12 30-34" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M875 258H898" stroke="#f6b85f" stroke-width="3" marker-end="url(#arrow)"/>
+    <g transform="translate(910 154)">
+      <rect width="232" height="208" rx="24" fill="#fff6e8"/>
+      <circle cx="42" cy="42" r="22" fill="#b91c1c"/><text x="42" y="49" text-anchor="middle" fill="#fff8ea" font-size="18" font-weight="850">4</text>
+      <text x="24" y="92" fill="#321b12" font-size="25" font-weight="800">复制就能使用</text>
+      <text x="24" y="132" fill="#765447" font-size="18">完整 Prompt</text><text x="24" y="162" fill="#765447" font-size="18">直接粘贴使用</text>
+      <rect x="24" y="181" width="132" height="7" rx="3.5" fill="url(#warm)"/><rect x="24" y="196" width="176" height="7" rx="3.5" fill="#b91c1c"/>
+    </g>
+  </g>
+</svg>

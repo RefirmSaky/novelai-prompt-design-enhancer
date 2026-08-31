@@ -1,159 +1,227 @@
 <p align="center">
-  <img src="./assets/readme/hero.webp" width="100%" alt="NPE 将你的视觉想法转化为富有故事感、氛围感与光影美感的 NovelAI V5 提示词">
+  <img src="./assets/readme/hero.webp" width="100%" alt="NPE：输入想法，输出 NovelAI V5 Prompt">
 </p>
 
 <p align="center">
-  <strong>一句话想法、已有 Prompt 或参考图 → 自动生成可直接复制的 NovelAI Diffusion V5 正面词 (Prompt) + 负面词 (UC)</strong>
+  <strong>把想法、旧提示词或参考图变成可直接使用的 NovelAI V5 Prompt。</strong>
 </p>
 
 <p align="center">
-  <code>3 种创作模式</code> · <code>22 个专业设计模块</code> · <code>Prompt + UC 独立输出</code>
+  <a href="#三种模式"><img src="https://img.shields.io/badge/创作模式-3-E89B2D" alt="3 种创作模式"></a>
+  <a href="#npe-会参考什么"><img src="https://img.shields.io/badge/设计参考-22-8B5E3C" alt="22 份设计参考"></a>
+  <a href="#可选画师设计"><img src="https://img.shields.io/badge/画师库-按需开启-6E4634" alt="画师库按需开启"></a>
+  <a href="#使用示例"><img src="https://img.shields.io/badge/输出-Prompt-B91C1C" alt="输出 Prompt"></a>
+</p>
+
+<p align="center">
+  <strong>简体中文</strong> · <a href="README_EN.md">English</a> · <a href="README_JA.md">日本語</a>
 </p>
 
 <p align="center">
   <a href="#效果展示">效果展示</a> ·
-  <a href="#工作机制">工作机制</a> ·
-  <a href="#三种模式">运行模式</a> ·
-  <a href="#推荐搭配模型">模型推荐</a> ·
-  <a href="#设计资料库">设计资料库</a> ·
-  <a href="#快速开始">快速开始</a>
+  <a href="#它怎样工作">它怎样工作</a> ·
+  <a href="#三种模式">三种模式</a> ·
+  <a href="#安装">安装</a> ·
+  <a href="#使用示例">使用示例</a>
 </p>
 
 ---
 
-> **项目说明**：本项目主要专注于**画面内容本身（主体姿态、场景空间、构图镜头、光影色彩与环境氛围）**的系统化设计与优化。画师风格串（Artist Tag 组合）目前需要用户根据个人喜好自行搭配与保留。
+## NPE 是什么
+
+NPE 是一组面向 NovelAI Diffusion V5 的 Agent Skills。它会保留你已经说清楚的人物、人数、服装、动作和禁项，再补足故事、场景、构图、色彩、光线与空气感，最后给出可直接复制的 **Prompt**。
+
+它不会用空泛的“超精细”“电影感”代替画面内容，也不会默认加入画师姓名或 Artist Tag。只有你明确要求选择、设计、混合或保留画师 Tag 时，它才会启用画师库。单独提供参考图不等于要求识别画师，NPE 仍只会理解看得见的构图、颜色、光线、材质和节奏。
 
 ## 效果展示
 
-依靠扎实的美术构图、色彩搭配与光影塑造，稳定生成具有专业插画质感的画面：
-
 <table>
   <tr>
-    <td width="33.33%" align="center">
-      <img src="./assets/readme/examples/atmosphere.jpg" alt="温暖森林插画，展现空间景深与逆光层次" width="100%"><br>
-      <sub><strong>氛围叙事</strong><br>空气感、物理材质与逆光层次共同构建画面的温度</sub>
-    </td>
-    <td width="33.33%" align="center">
-      <img src="./assets/readme/examples/color-and-pose.jpg" alt="色彩鲜艳的角色插画，展现剪影与姿态控制" width="100%"><br>
-      <sub><strong>色彩与姿态</strong><br>主色与强调色对比鲜明，肢体语言自然且富有情绪</sub>
-    </td>
-    <td width="33.33%" align="center">
-      <img src="./assets/readme/examples/graphic-design.jpg" alt="杂志海报风格角色插画，展现版面负形与文字节奏" width="100%"><br>
-      <sub><strong>平面设计感</strong><br>人物轮廓、版面留白与排版文字形成统一的封面骨架</sub>
-    </td>
+    <td width="33.33%" align="center"><img src="./assets/readme/examples/atmosphere.jpg" alt="氛围场景" width="100%"><br><strong>氛围场景</strong></td>
+    <td width="33.33%" align="center"><img src="./assets/readme/examples/color-and-pose.jpg" alt="色彩与动作" width="100%"><br><strong>色彩与动作</strong></td>
+    <td width="33.33%" align="center"><img src="./assets/readme/examples/graphic-design.jpg" alt="海报设计" width="100%"><br><strong>海报设计</strong></td>
+  </tr>
+  <tr>
+    <td width="33.33%" align="center"><img src="./assets/readme/examples/dynamic-perspective.jpg" alt="版权角色" width="100%"><br><strong>版权角色</strong></td>
+    <td width="33.33%" align="center"><img src="./assets/readme/examples/scene-atmosphere.jpg" alt="场景光影" width="100%"><br><strong>场景光影</strong></td>
+    <td width="33.33%" align="center"><img src="./assets/readme/examples/character-design.jpg" alt="人物造型" width="100%"><br><strong>人物造型</strong></td>
   </tr>
 </table>
 
-<p align="center"><sub>注：示例为提示词实际生成效果演示；最终出图受采样步数、尺寸与随机种子影响，但风格走向与设计结构高度稳定。</sub></p>
+<p align="center"><sub>示例展示提示词的实际出图方向。最终结果仍会受到模型、尺寸、采样设置和随机种子的影响。</sub></p>
 
-## 工作机制
+### 横屏展示
+
+横屏画面会把更多空间留给环境、气氛和排版，适合壁纸、封面与宽幅主视觉。
+
+<table>
+  <tr>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-gothic-motion.jpg" alt="动态姿势" width="100%"><br><strong>动态姿势</strong></td>
+  </tr>
+  <tr>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-graphic.jpg" alt="宽幅海报" width="100%"><br><strong>宽幅海报</strong></td>
+  </tr>
+  <tr>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-sunflowers.jpg" alt="向日葵花田" width="100%"><br><strong>向日葵花田</strong></td>
+  </tr>
+  <tr>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-moonlit-garden.jpg" alt="月夜花园" width="100%"><br><strong>月夜花园</strong></td>
+  </tr>
+</table>
+
+## 它怎样工作
 
 <p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="NPE 运行流程图">
+  <img src="./assets/readme/workflow-zh.svg" width="100%" alt="NPE 的四步创作流程">
 </p>
 
-```text
-原始输入 (文字想法 / 旧词 / 参考图) → 扩写场景、光影与色彩 → 审美筛选与去噪 → 统一画面蓝图 → 输出 Prompt + UC
-```
+NPE 会一直守住四件事：
 
-在生成与编译过程中，NPE 始终遵循以下原则：
-- **忠实原意**：严格保留用户指定的主体、人数、服装特征及明确要求排除的内容。
-- **具象表达**：不使用空洞的抽象形容词，全部转化为看得见、有职责的具体画面细节。
-- **画面统一**：机位视角、空间透视、色彩基调与光影逻辑朝同一个方向发力，消除元素冲突。
-- **即拿即用**：正面词（Prompt）与负面词（UC）分行排版，直接复制即可使用。
+- **先听你的**：明确写出的主体、人数、服装、动作、文字和禁项不会被随意改掉。
+- **补得看得见**：把“梦幻”“压迫”“温柔”等感觉落到天气、距离、表面、动作与光线中。
+- **只留一个方向**：让故事、构图、颜色和光服务同一个重点，避免互相抢戏。
+- **交付能直接用**：整理成可复制的 Prompt，并自动补上适合当前画面的正面质量词。
 
 ## 三种模式
 
-根据创作场景与复杂度，NPE 提供了三档执行模式：
-
-| 模式 | 指令调用 | 适用场景 | 内部工作机制 |
+| 模式 | 调用 | 适合 | 会做什么 |
 |:---|:---|:---|:---|
-| **Lite（轻量模式）** | `$npe-lite` | 快速补全、日常测图、快速出方案 | 聚焦核心方向，按需读取 1–3 个必要专业模块，速度快且节省 Token |
-| **Standard（标准模式）** | `$npe` | **日常创作首选推荐**，绝大多数需求适用 | 内部多方向发散并择优深化，按需调取 2–6 个设计模块，平衡质量与响应 |
-| **X / EX（极致模式）** | `$npe-x` | 杂志封面、海报级插画、复杂宏大场景 | 完整吸收全部 22 个专业设计模块，将构图、光影与材质细节打磨至极致 |
+| **Lite** | `$npe-lite` | 快速试想法 | 只抓最重要的内容，必要时查看 1–3 份相关参考；仍会给出完整 Prompt。 |
+| **Standard** | `$npe` | 日常创作，推荐 | 根据画面查看 2–6 份最有用的参考，把故事、场景、动作、色彩和光整理到一起。 |
+| **X / EX** | `$npe-x` | 复杂场景、海报、想认真打磨的作品 | 按顺序读完 22 份主要参考，再收束成一个完整方向。用时更长，也会保留更多互相呼应的细节。 |
 
-> **选型建议**：日常使用直接选用 **Standard (`$npe`)** 即可兼顾极佳的质感与效率；需要快速迭代时选择 **Lite**；仅在追求极限画面密度与复杂海报创作时选用 **X**。
+不知道选哪个时，直接用 **`$npe`**。想先试试看用 Lite；明确需要更丰富的成品时再用 X。
 
-## 推荐搭配模型
+## 选择运行工具
 
-NPE 是基于系统化设计资料库的提示词生成技能。由于流程涉及多篇专业模块的理解吸收，且高度依赖对**参考图视觉语言的深度解析**，因此**大语言模型的多模态与推理能力将直接决定最终提示词的设计水准**。
+纯文字想法几乎可以在任何支持 Agent Skills 的 AI 工具中使用。需要读参考图时，请选择能看图、能读取较长文件、并且能认真遵守格式的模型。README 不再绑定某个具体模型版本，避免推荐很快过时。
 
-> **强烈建议：优先选用多模态理解与长上下文能力强大的大模型。**
+## NPE 会参考什么
 
-- **多模态视觉理解尤为关键**：当你提供参考图进行风格迁移或扩写时，强大的多模态模型能够敏锐提取出图像中的**机位构图、空间纵深、受光逻辑、主辅色板比例及材质质感**，将其转化为精准的描述语言。
-- **长上下文与复杂指令遵循**：在标准模式与 X 模式下，模型需动态检索并吸收多篇设计资料，同时严格遵守“Prompt 与 UC 独立分离”、“模块化空行排版”等格式约束，上下文长且遵循度高的模型输出更加稳定可靠。
+项目带有 22 份参考资料。它们是 NPE 工作时使用的笔记，你不需要提前阅读：
 
-**推荐首选：Gemini 3.7 Flash** —— 兼具高吞吐响应速度、超长上下文窗口与出色的多模态视觉反推能力。其他具备优秀多模态和推理能力的前沿模型（如 Claude 3.5 Sonnet、GPT-4o 等）亦可出色运行。
+| 内容 | 数量 | 帮助 |
+|:---|:---:|:---|
+| 想法与方向 | 4 | 听懂你的重点，找到适合这张图的情绪和故事。 |
+| 人物与动作 | 4 | 处理人物特点、服装、姿势、手势和物件关系。 |
+| 场景与镜头 | 4 | 安排前后远近、视角、构图和画面的呼吸感。 |
+| 海报与分镜 | 3 | 处理留白、文字位置、封面和连续画面。 |
+| 色彩与光 | 4 | 决定主色、光从哪里来、天气和材质怎样回应。 |
+| 提示词与质量 | 3 | 整理 V5 写法，并选择适合画面的正面质量词。 |
 
-## 设计资料库
+Lite 和 Standard 只读取当下真正需要的资料；X 才会读完全部 22 份。
 
-NPE 内置了 6 大维度、共 22 个专业设计模块，在生成时根据画面需要自动调阅：
+### 可选画师设计
 
-| 设计维度 | 模块清单 | 核心职责 |
-|:---|:---|:---|
-| **审美与需求** | `aesthetic-direction` · `user-semantic-understanding`<br>`creative-studio` · `tag-ontology` | 解析用户核心诉求与禁项，把控整体美术基调，筛选协调的画面方案。 |
-| **主体与姿态** | `character-design` · `subject-object-design`<br>`fashion-design` · `pose-gesture-design` | 设定角色特征、服饰材质与剪裁，设计生动自然的肢体动态与重心。 |
-| **空间与镜头** | `scene-design` · `spatial-reasoning`<br>`composition-design` · `form-rhythm-design` | 规划前后景纵深层次、机位透视与视觉引导线，确保画面呼吸感。 |
-| **平面与排版** | `graphic-design` · `english-typesetting`<br>`sequential-comic-design` | 针对海报、封面与分镜，规划图文穿插、版面留白与英文排版。 |
-| **色彩与光影** | `color-design` · `lighting-design`<br>`effects-design` · `render-medium-design` | 规划主辅色调分配，设定光源方向与冷暖明暗，引入合理的物理动效。 |
-| **编译与质量** | `prompt-craft` · `positive-quality-tags`<br>`negative-quality-tags` | 规范 V5 标签堆栈格式，动态匹配正向画质词与专属排雷 UC。 |
+项目还带有一份 40 位画师的研究档案，但默认关闭。只有你明确提出“帮我选画师”“保留这个画师 Tag”或“设计画师组合”时，NPE 才会使用它，并选择真正有用的 1–4 位。通常一位主导画师已经足够；只有画面确实缺少另一种能力时才会增加辅助画师。
 
-## 快速开始
+```text
+$npe 帮我设计画师：玉绿色雨雾中的机甲侦察员
+```
 
-### 方式一：在当前项目直接运行
+如果只想看推荐、不想写进 Prompt，也可以直接说明。
 
-本仓库已内置技能定义文件。下载或克隆仓库后，在支持 Agent Skills 的开发工具（如 Codex、Cursor、Windsurf 等）中打开根目录，即可通过命令行或聊天框直接调用。
+## 安装
 
-### 方式二：安装到个人全局技能库
+先下载或克隆本仓库，并在仓库根目录打开终端。项目内已经包含三个技能目录：`npe`、`npe-lite` 和 `npe-x`。
 
-将技能文件夹复制到系统的技能目录（如 `~/.codex/skills/`）：
+### Antigravity
 
-**Windows (PowerShell)**
+Antigravity 会自动发现项目里的 `.agents/skills`，因此无需复制文件：
+
+1. 用 Antigravity 打开仓库根目录。
+2. 运行 `/skills`，确认列表中出现 `npe`、`npe-lite` 和 `npe-x`。
+3. 直接描述画面，或在请求中点名要使用的 NPE 模式。
+
+[查看 Antigravity 官方说明](https://codelabs.developers.google.com/antigravity/how-to-create-agent-skills-for-antigravity-cli)
+
+### Codex
+
+Codex 会直接读取仓库根目录下的 `.agents/skills`。在本项目中使用时，只需用 Codex 打开仓库，然后输入 `$npe`、`$npe-lite` 或 `$npe-x`。
+
+如果希望在所有项目中使用，可复制到个人技能目录：
+
+**Windows PowerShell**
 
 ```powershell
-Copy-Item -Recurse .\.agents\skills\npe* "$env:USERPROFILE\.codex\skills\"
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null
+Copy-Item -Recurse -Force .\.agents\skills\npe* "$env:USERPROFILE\.agents\skills\"
 ```
 
 **macOS / Linux**
 
 ```bash
-cp -R .agents/skills/npe* ~/.codex/skills/
+mkdir -p ~/.agents/skills
+cp -R .agents/skills/npe* ~/.agents/skills/
 ```
 
-### 基础调用示例
+[查看 Codex 官方说明](https://developers.openai.com/codex/skills)
 
-在对话中输入自然语言描述：
+### Claude Code
+
+Claude Code 使用 `.claude/skills`。下面把三个技能安装到当前项目：
+
+**Windows PowerShell**
+
+```powershell
+New-Item -ItemType Directory -Force .\.claude\skills | Out-Null
+Copy-Item -Recurse -Force .\.agents\skills\npe* .\.claude\skills\
+```
+
+**macOS / Linux**
+
+```bash
+mkdir -p .claude/skills
+cp -R .agents/skills/npe* .claude/skills/
+```
+
+如需所有项目都可用，将目标目录改为 `~/.claude/skills/`。安装后可输入 `/npe`，也可以直接描述需求，让 Claude Code 自动选择技能。
+
+[查看 Claude Code 官方说明](https://code.claude.com/docs/en/skills)
+
+### 通用方法
+
+如果你的工具支持 `SKILL.md` 或 Agent Skills：
+
+1. 找到该工具的项目技能目录或个人技能目录。
+2. 把 `.agents/skills/` 里的 `npe`、`npe-lite`、`npe-x` 三个完整文件夹复制进去。
+3. 不要只复制 `SKILL.md`；`npe/references/` 里的参考资料也要一起保留。
+4. 重启工具或刷新技能列表，然后确认三个名称都能看到。
+
+如果工具允许添加自定义技能路径，也可以直接把路径指向本仓库的 `.agents/skills`。
+
+## 使用示例
+
+一句话开始：
 
 ```text
-$npe 一位少女坐在雨后的末班电车里，窗外是倒流的霓虹城市
+$npe 一位少女坐在雨后的末班电车里，窗外是向后流动的霓虹城市
 ```
 
-模型将交付两段结构规整、可直接复制的标准内容：
+也可以贴上旧 Prompt，让 NPE 保留有效内容并补足薄弱部分；或者附上一张参考图，让它沿用画面中看得见的构图、配色、光线和材质感觉。
+
+你会得到：
 
 ````markdown
+### 设计
+
+- 用几句话说明这次画面的重点。
+
 ### Prompt
 
 ```text
-<成品形态、主体与身份锚点>,
+<分段整理、可直接复制的正面提示词>,
 
-<神态、视线与服装细节>,
-
-<动作姿势与环境物理响应>,
-
-<空间背景、场景痕迹与纵深关系>,
-
-<构图布局、色彩搭配与光源氛围>,
-
-<为当前画面定制的正面质量标签>,
+<适合当前画面的正面质量词>,
 ```
 
-### UC
-
-```text
-<基础通用防崩标签>,
-
-<针对当前画面潜在风险的特异性排除标签>,
-```
 ````
 
-直接将 **Prompt** 粘贴至 NovelAI V5 的正面提示词框，将 **UC** 粘贴至负面提示词框（Undesired Content）即可生成。
+把 **Prompt** 放进 NovelAI V5 的正面提示词框即可。
+
+## 使用提示
+
+- 说清楚必须保留和绝对不要出现的内容，结果会更稳。
+- 指定角色但没有指定服装时，NPE 只保留角色标签，不会自行增加外貌、服装、配饰或其他角色设计词；把描述留给场景、动作和光线。需要换装时请明确写出服装。
+- 多人画面最好写清人数、关系和各自动作，能减少属性串到别人身上。
+- 需要准确文字时，把文字内容单独写出来，并说明它出现在哪里。
