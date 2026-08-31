@@ -29,9 +29,13 @@
 
 ## NPE 是什么
 
-NPE 是一组面向 NovelAI Diffusion V5 的 Agent Skills。它会保留你已经说清楚的人物、人数、服装、动作和禁项，再补足故事、场景、构图、色彩、光线与空气感，最后给出可直接复制的 **Prompt**。
+NPE 是专为 **NovelAI Diffusion V5** 打造的提示词设计工具（Agent Skills）。保留你指定的人物与要求，系统化补足场景、构图、色彩与光影，输出可直接复制的 **Prompt**。
 
-它不会用空泛的“超精细”“电影感”代替画面内容，也不会默认加入画师姓名或 Artist Tag。只有你明确要求选择、设计、混合或保留画师 Tag 时，它才会启用画师库。单独提供参考图不等于要求识别画师，NPE 仍只会理解看得见的构图、颜色、光线、材质和节奏。
+> [!IMPORTANT]
+> **在 NovelAI V5 中，画师串对画面质量的影响远大于普通提示词。**
+> - **画师串决定「质感与画力上限」**：线条笔触、上色层次与审美高度由 **画师串（Artist Tags）** 直接决定，作用远超一般画面描述词。
+> - **NPE 负责「画面骨架与设计」**：专注**主体姿态、镜头机位、空间纵深与光影逻辑**，解决空洞呆板、缺少叙事感的问题。
+> - **默认不加画师，风格自由**：把风格权完全留给你，方便套用个人画师串；只有明确要求时（如“帮我设计画师”），才会调阅画师库推荐 1–4 位相配画师。
 
 ## 效果展示
 
@@ -56,16 +60,16 @@ NPE 是一组面向 NovelAI Diffusion V5 的 Agent Skills。它会保留你已�
 
 <table>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-gothic-motion.jpg" alt="动态姿势" width="100%"><br><strong>动态姿势</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-gothic-motion.webp" alt="动态姿势" width="100%"><br><strong>动态姿势</strong></td>
   </tr>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-graphic.jpg" alt="宽幅海报" width="100%"><br><strong>宽幅海报</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-graphic.webp" alt="宽幅海报" width="100%"><br><strong>宽幅海报</strong></td>
   </tr>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-sunflowers.jpg" alt="向日葵花田" width="100%"><br><strong>向日葵花田</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-sunflowers.webp" alt="向日葵花田" width="100%"><br><strong>向日葵花田</strong></td>
   </tr>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-moonlit-garden.jpg" alt="月夜花园" width="100%"><br><strong>月夜花园</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-moonlit-garden.webp" alt="月夜花园" width="100%"><br><strong>月夜花园</strong></td>
   </tr>
 </table>
 

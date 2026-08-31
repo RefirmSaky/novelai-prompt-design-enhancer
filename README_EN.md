@@ -29,9 +29,13 @@
 
 ## What is NPE?
 
-NPE is a set of Agent Skills for NovelAI Diffusion V5. It keeps the characters, count, clothing, actions, and exclusions you already chose, then fills in the story, setting, framing, color, light, and atmosphere. The result is a ready-to-copy **Prompt**.
+NPE is a prompt design tool (Agent Skills) built specifically for **NovelAI Diffusion V5**. Retaining your core characters and requirements, it systematically designs the setting, framing, color, and light into a ready-to-copy **Prompt**.
 
-It does not use vague labels such as “ultra detailed” as a substitute for visible ideas, and it does not add artist names or Artist Tags by default. The artist library turns on only when you explicitly ask NPE to choose, design, mix, or keep Artist Tags. A reference image alone is not permission to identify an artist; NPE still reads only visible framing, color, light, materials, and rhythm.
+> [!IMPORTANT]
+> **In NovelAI V5, artist tags impact overall image quality far more than prompt words.**
+> - **Artist tags decide the aesthetic ceiling**: Line art quality, rendering richness, and draftsmanship are governed directly by **Artist Tags**, far exceeding the effect of descriptive prompt keywords.
+> - **NPE builds the visual skeleton**: Focuses on **pose dynamics, camera framing, spatial depth, and motivated lighting**, preventing stiff poses and empty scenes.
+> - **No default artist tags, complete freedom**: Leaves style choices entirely to you for pairing your own presets; only consults its 40-artist library to recommend 1–4 matching artists when explicitly requested (e.g., "design artist tags for me").
 
 ## Showcase
 
@@ -56,16 +60,16 @@ Wide images leave more room for setting, atmosphere, and layout, making them a g
 
 <table>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-gothic-motion.jpg" alt="Dynamic pose" width="100%"><br><strong>Dynamic Pose</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-gothic-motion.webp" alt="Dynamic pose" width="100%"><br><strong>Dynamic Pose</strong></td>
   </tr>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-graphic.jpg" alt="Wide poster" width="100%"><br><strong>Wide Poster</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-graphic.webp" alt="Wide poster" width="100%"><br><strong>Wide Poster</strong></td>
   </tr>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-sunflowers.jpg" alt="Sunflower field" width="100%"><br><strong>Sunflower Field</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-sunflowers.webp" alt="Sunflower field" width="100%"><br><strong>Sunflower Field</strong></td>
   </tr>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-moonlit-garden.jpg" alt="Moonlit garden" width="100%"><br><strong>Moonlit Garden</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-moonlit-garden.webp" alt="Moonlit garden" width="100%"><br><strong>Moonlit Garden</strong></td>
   </tr>
 </table>
 

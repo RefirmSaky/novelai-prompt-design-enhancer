@@ -29,9 +29,13 @@
 
 ## NPEとは
 
-NPEはNovelAI Diffusion V5向けのAgent Skillsです。指定したキャラクター、人数、服装、動き、入れてほしくないものを守りながら、物語、場所、構図、色、光、空気感を補います。最後に、そのままコピーできる**Prompt**を出します。
+NPEは、**NovelAI Diffusion V5** のために設計されたプロンプト設計ツール（Agent Skills）です。指定したキャラクターや要件を守りながら、背景・構図・色彩・光影を体系的に補完し、そのままコピーできる **Prompt** を出力します。
 
-「超高精細」「映画のような」といった曖昧な言葉だけで絵を埋めることはありません。絵師名やArtist Tagも標準では加えません。絵師を選ぶ、組み合わせる、またはArtist Tagを残すよう明確に頼まれたときだけ、絵師ライブラリを使います。参考画像を付けただけでは絵師を特定せず、実際に見える構図、色、光、材質、リズムだけを読みます。
+> [!IMPORTANT]
+> **NovelAI V5において、絵師タグが画質に与える影響は通常のプロンプトを遥かに上回ります。**
+> - **絵師タグが「画力とクオリティの上限」を決定**：線の質感・塗り・美的な完成度は **絵師タグ（Artist Tags）** に直接左右され、通常の状況説明語句を圧倒します。
+> - **NPEは「画面の骨格と設計」を担当**：**ポーズの躍動感・構図・空間深度・光源ロジック**に集中し、硬直や背景の空虚化を防ぎます。
+> - **標準では絵師タグなし・選択は完全自由**：お好みの絵師プリセットをそのまま重ねられます。明確な指定（「絵師を提案して」等）があった場合のみ、40名の絵師資料から相乗効果の高い1〜4名を提案します。
 
 ## 作例
 
@@ -56,16 +60,16 @@ NPEはNovelAI Diffusion V5向けのAgent Skillsです。指定したキャラク
 
 <table>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-gothic-motion.jpg" alt="ダイナミックポーズ" width="100%"><br><strong>ダイナミックポーズ</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-gothic-motion.webp" alt="ダイナミックポーズ" width="100%"><br><strong>ダイナミックポーズ</strong></td>
   </tr>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-graphic.jpg" alt="横長ポスター" width="100%"><br><strong>横長ポスター</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-graphic.webp" alt="横長ポスター" width="100%"><br><strong>横長ポスター</strong></td>
   </tr>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-sunflowers.jpg" alt="ひまわり畑" width="100%"><br><strong>ひまわり畑</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-sunflowers.webp" alt="ひまわり畑" width="100%"><br><strong>ひまわり畑</strong></td>
   </tr>
   <tr>
-    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-moonlit-garden.jpg" alt="月夜の花園" width="100%"><br><strong>月夜の花園</strong></td>
+    <td width="100%" align="center"><img src="./assets/readme/examples/landscape-moonlit-garden.webp" alt="月夜の花園" width="100%"><br><strong>月夜の花園</strong></td>
   </tr>
 </table>
 
